@@ -137,6 +137,32 @@ AssignmentApprovalProject/
 └── AssignmentApprovalProject.csproj
 ```
 
+## 📸 Project Screenshots
+
+### Home Page
+![Assignment Approval System Home](docs/screenshots/home.png)
+
+### Student Dashboard
+![Student Dashboard](docs/screenshots/student-dashboard.png)
+
+### Student Assignments
+![Student Assignments](docs/screenshots/student-assignments.png)
+
+### Teacher Dashboard
+![Teacher Dashboard](docs/screenshots/teacher-dashboard.png)
+
+### HOD Dashboard
+![HOD Dashboard](docs/screenshots/hod-dashboard.png)
+
+### Admin Dashboard
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+
+### User Management
+![Admin User Management](docs/screenshots/admin-user-management.png)
+
+### Assignment Review
+![Assignment Review](docs/screenshots/assignment-review.png)
+
 ## Prerequisites
 
 Install the following before running the project:
