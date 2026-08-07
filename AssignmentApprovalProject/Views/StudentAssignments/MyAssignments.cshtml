@@ -1,0 +1,53 @@
+﻿@model IEnumerable<AssignmentApprovalProject.Models.Assignment>
+
+@{
+    ViewData["Title"] = "My Assignments";
+}
+
+<h2 class="mb-4">My Assignments</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Submit New Assignment</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Selected Teacher</th>
+            <th>Submitted Date</th>
+            <th>Teacher Status</th>
+            <th>HOD Status</th>
+            <th>Final Status</th>
+            <th>Teacher Remarks</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@(item.AssignedTeacher?.FullName ?? item.AssignedTeacher?.UserName)</td>
+                    <td>@item.CreatedAt.ToString("dd-MM-yyyy hh:mm tt")</td>
+                    <td>@item.TeacherStatus</td>
+                    <td>@item.HODStatus</td>
+                    <td>@item.Status</td>
+                    <td>@item.TeacherRemarks</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center">No assignments found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

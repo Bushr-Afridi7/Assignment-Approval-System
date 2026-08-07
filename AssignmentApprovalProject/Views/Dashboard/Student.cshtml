@@ -1,0 +1,52 @@
+﻿<div class="row g-4 mt-3">
+
+    <div class="col-md-4">
+        <div class="stat-card gradient-blue fade-in">
+            <div class="w-100 d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-title">Total Assignments</div>
+                    <div class="stat-number counter" data-target="@ViewBag.Total">0</div>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-folder2-open"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card gradient-green fade-in">
+            <div class="w-100 d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-title">Accepted</div>
+                    <div class="stat-number counter" data-target="@ViewBag.Accepted">0</div>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card gradient-orange fade-in">
+            <div class="w-100 d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-title">Rejected</div>
+                    <div class="stat-number counter" data-target="@ViewBag.Rejected">0</div>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-x-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="mt-4">
+    <a class="btn btn-primary px-4 d-inline-flex align-items-center gap-2"
+       asp-controller="StudentAssignments" asp-action="MyAssignments">
+        <i class="bi bi-folder"></i> View My Assignments
+    </a>
+</div>

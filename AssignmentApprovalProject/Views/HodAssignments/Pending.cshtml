@@ -1,0 +1,39 @@
+﻿@model List<AssignmentApprovalProject.Models.Assignment>
+@{
+    ViewData["Title"] = "HOD Pending Reviews";
+}
+
+<h2 class="mb-3">HOD Pending Reviews</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No assignments pending for HOD review.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Teacher Status</th>
+                <th>Submitted</th>
+                <th style="width:150px;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td>@a.Title</td>
+                    <td><span class="badge bg-success">@a.TeacherStatus</span></td>
+                    <td>@a.CreatedAt.ToLocalTime()</td>
+                    <td>
+                        <a class="btn btn-sm btn-primary" asp-action="Details" asp-route-id="@a.Id">
+                            Open
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

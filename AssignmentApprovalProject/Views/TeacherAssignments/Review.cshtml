@@ -1,0 +1,27 @@
+﻿@model AssignmentApprovalProject.ViewModels.AssignmentReviewVM
+@{
+    ViewData["Title"] = "Review Assignment";
+}
+
+<h2>Review Assignment</h2>
+<hr />
+
+<form asp-action="Review" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="AssignmentId" />
+
+    <div class="mb-3">
+        <label asp-for="TeacherRemarks" class="form-label">Remarks</label>
+        <textarea asp-for="TeacherRemarks" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="TeacherRemarks" class="text-danger"></span>
+    </div>
+
+    <button type="submit" name="decision" value="Accept" class="btn btn-success">Accept</button>
+    <button type="submit" name="decision" value="Reject" class="btn btn-danger ms-2">Reject</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

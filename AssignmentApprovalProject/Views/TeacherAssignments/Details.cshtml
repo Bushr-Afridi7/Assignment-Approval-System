@@ -1,0 +1,71 @@
+﻿@model AssignmentApprovalProject.Models.Assignment
+
+@{
+    ViewData["Title"] = "Assignment Details";
+}
+
+<h2 class="mb-4">Assignment Details</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <p><strong>Title:</strong> @Model.Title</p>
+        <p><strong>Description:</strong> @Model.Description</p>
+        <p><strong>Student:</strong> @(Model.Student?.FullName ?? Model.Student?.UserName)</p>
+        <p><strong>Teacher:</strong> @(Model.AssignedTeacher?.FullName ?? Model.AssignedTeacher?.UserName)</p>
+        <p><strong>Submitted Date:</strong> @Model.CreatedAt.ToString("dd-MM-yyyy hh:mm tt")</p>
+        <p><strong>Teacher Status:</strong> @Model.TeacherStatus</p>
+        <p><strong>HOD Status:</strong> @Model.HODStatus</p>
+        <p><strong>Final Status:</strong> @Model.Status</p>
+
+        @if (!string.IsNullOrWhiteSpace(Model.FilePath))
+        {
+            <p>
+                <strong>File:</strong>
+                <a href="@Model.FilePath" target="_blank" class="btn btn-sm btn-outline-primary ms-2">View File</a>
+            </p>
+        }
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card border-success mb-3">
+            <div class="card-header bg-success text-white">Approve Assignment</div>
+            <div class="card-body">
+                <form asp-action="Approve" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <div class="mb-3">
+                        <label class="form-label">Remarks</label>
+                        <textarea name="remarks" class="form-control" rows="4" placeholder="Write approval remarks"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Approve</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card border-danger mb-3">
+            <div class="card-header bg-danger text-white">Reject Assignment</div>
+            <div class="card-body">
+                <form asp-action="Reject" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <div class="mb-3">
+                        <label class="form-label">Remarks</label>
+                        <textarea name="remarks" class="form-control" rows="4" placeholder="Write rejection remarks"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-danger">Reject</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<p>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</p>

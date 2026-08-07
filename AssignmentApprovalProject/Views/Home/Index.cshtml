@@ -1,0 +1,163 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container py-5">
+
+    <!-- HERO -->
+    <div class="pro-hero mb-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="pro-chip">
+                    <i class="bi bi-shield-check"></i> Secure Role-Based Portal
+                </span>
+
+                <h1 class="pro-title mt-3 mb-2">Assignment Approval System</h1>
+                <p class="pro-subtitle mb-4">
+                    Submit assignments, review with remarks, and track approval status.
+                </p>
+
+                @if (User?.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <div class="d-flex flex-wrap gap-2">
+                        @if (User.IsInRole("Student"))
+                        {
+                            <a class="btn btn-primary btn-lg px-4" asp-controller="Dashboard" asp-action="Student">
+                                Student Dashboard
+                            </a>
+                            <a class="btn btn-outline-primary btn-lg px-4" asp-controller="StudentAssignments" asp-action="MyAssignments">
+                                My Assignments
+                            </a>
+                        }
+                        else if (User.IsInRole("Teacher"))
+                        {
+                            <a class="btn btn-primary btn-lg px-4" asp-controller="Dashboard" asp-action="Teacher">
+                                Teacher Dashboard
+                            </a>
+                            <a class="btn btn-outline-primary btn-lg px-4" asp-controller="TeacherAssignments" asp-action="Index">
+                                Review Assignments
+                            </a>
+                        }
+                        else if (User.IsInRole("Admin"))
+                        {
+                            <a class="btn btn-primary btn-lg px-4" asp-controller="AdminUsers" asp-action="Index">
+                                Manage Users
+                            </a>
+                            <a class="btn btn-outline-primary btn-lg px-4" asp-controller="Dashboard" asp-action="Index">
+                                Admin Dashboard
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="btn btn-primary btn-lg px-4" asp-controller="Dashboard" asp-action="Index">
+                                Dashboard
+                            </a>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-primary btn-lg px-4" asp-area="Identity" asp-page="/Account/Login">
+                            Login
+                        </a>
+                        <a class="btn btn-outline-primary btn-lg px-4" asp-area="Identity" asp-page="/Account/Register">
+                            Create Account
+                        </a>
+                    </div>
+
+                    <div class="text-muted mt-2 small">
+                        Teachers can register — admin will assign Teacher role.
+                    </div>
+                }
+            </div>
+
+            <div class="col-lg-5">
+                <div class="pro-side-card">
+                    <div class="pro-side-title">Quick Access</div>
+                    <div class="pro-side-text">Role-based dashboards for Students, Teachers and Admin.</div>
+
+                    <div class="pro-side-row mt-3">
+                        <i class="bi bi-bell"></i>
+                        <span>Notifications & status updates</span>
+                    </div>
+                    <div class="pro-side-row">
+                        <i class="bi bi-clipboard-check"></i>
+                        <span>Teacher review with remarks</span>
+                    </div>
+                    <div class="pro-side-row">
+                        <i class="bi bi-people"></i>
+                        <span>Admin user & role management</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="pro-feature">
+                <div class="pro-ico"><i class="bi bi-mortarboard"></i></div>
+                <div>
+                    <div class="pro-feature-title">Student</div>
+                    <div class="pro-feature-text">Submit and track assignments.</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="pro-feature">
+                <div class="pro-ico"><i class="bi bi-person-badge"></i></div>
+                <div>
+                    <div class="pro-feature-title">Teacher</div>
+                    <div class="pro-feature-text">Review and approve/reject.</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="pro-feature">
+                <div class="pro-ico"><i class="bi bi-gear"></i></div>
+                <div>
+                    <div class="pro-feature-title">Admin</div>
+                    <div class="pro-feature-text">Manage roles and users.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="pro-how">
+        <div class="pro-how-title">How it works</div>
+        <div class="row g-3 mt-1">
+            <div class="col-md-4">
+                <div class="pro-step">
+                    <span class="pro-step-badge">1</span>
+                    <div>
+                        <div class="pro-step-title">Register / Login</div>
+                        <div class="pro-step-text">Create your account and sign in.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pro-step">
+                    <span class="pro-step-badge">2</span>
+                    <div>
+                        <div class="pro-step-title">Submit / Review</div>
+                        <div class="pro-step-text">Students submit. Teachers review.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pro-step">
+                    <span class="pro-step-badge">3</span>
+                    <div>
+                        <div class="pro-step-title">Track Status</div>
+                        <div class="pro-step-text">Get updates and notifications.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

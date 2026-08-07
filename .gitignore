@@ -1,0 +1,57 @@
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+## .NET
+*.dll
+*.exe
+*.pdb
+*.cache
+artifacts/
+
+## NuGet
+packages/
+*.nupkg
+*.snupkg
+
+## Logs
+*.log
+logs/
+
+## Local database files
+*.mdf
+*.ldf
+*.db
+*.sqlite
+*.sqlite3
+
+## User-uploaded assignment files
+**/wwwroot/uploads/assignments/*
+!**/wwwroot/uploads/assignments/.gitkeep
+
+## Environment and local secrets
+.env
+.env.*
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+
+## OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+## IDEs
+.idea/
+.vscode/

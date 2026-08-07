@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "HOD Dashboard";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">HOD Dashboard</h2>
+            <div class="text-muted">Final review of teacher-approved assignments</div>
+        </div>
+
+        <a class="btn btn-primary" asp-controller="HodAssignments" asp-action="Pending">
+            Open Pending Reviews
+        </a>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="kpi kpi-primary">
+                <div class="kpi-title">Pending</div>
+                <div class="kpi-value">@ViewBag.Pending</div>
+                <div class="kpi-sub">Waiting for HOD</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="kpi kpi-success">
+                <div class="kpi-title">Final Approved</div>
+                <div class="kpi-value">@ViewBag.Approved</div>
+                <div class="kpi-sub">Approved by HOD</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="kpi kpi-danger">
+                <div class="kpi-title">Final Rejected</div>
+                <div class="kpi-value">@ViewBag.Rejected</div>
+                <div class="kpi-sub">Rejected by HOD</div>
+            </div>
+        </div>
+    </div>
+
+   
+</div>

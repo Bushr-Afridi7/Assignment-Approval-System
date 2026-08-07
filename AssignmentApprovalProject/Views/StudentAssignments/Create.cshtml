@@ -1,0 +1,49 @@
+﻿@model AssignmentApprovalProject.Models.Assignment
+
+@{
+    ViewData["Title"] = "Submit Assignment";
+}
+
+<h2 class="mb-4">Submit Assignment</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<form asp-controller="StudentAssignments" asp-action="Create" method="post" enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" placeholder="Enter assignment title" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Enter assignment description"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AssignedTeacherId" class="form-label">Select Teacher</label>
+        <select asp-for="AssignedTeacherId" class="form-select" asp-items="ViewBag.Teachers">
+            <option value="">-- Select Teacher --</option>
+        </select>
+        <span asp-validation-for="AssignedTeacherId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Upload File</label>
+        <input type="file" name="assignmentFile" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit Assignment</button>
+    <a asp-action="MyAssignments" class="btn btn-secondary ms-2">My Assignments</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

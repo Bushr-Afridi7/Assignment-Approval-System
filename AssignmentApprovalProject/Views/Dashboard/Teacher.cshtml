@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "Teacher Dashboard";
+}
+<h2 class="mb-4">👨‍🏫 Teacher Dashboard</h2>
+<div class="row g-4 mt-3">
+
+    <div class="col-md-4">
+        <div class="stat-card gradient-purple fade-in">
+            <div class="w-100 d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-title">Total Submissions</div>
+                    <div class="stat-number counter" data-target="@ViewBag.Total">0</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-inbox"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card gradient-green fade-in">
+            <div class="w-100 d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-title">Accepted</div>
+                    <div class="stat-number counter" data-target="@ViewBag.Accepted">0</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card gradient-orange fade-in">
+            <div class="w-100 d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-title">Rejected</div>
+                    <div class="stat-number counter" data-target="@ViewBag.Rejected">0</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-x-circle"></i></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+    <a asp-controller="TeacherAssignments" asp-action="Index" class="btn btn-primary mt-3">
+        Review Assignments
+    </a>
+
+
